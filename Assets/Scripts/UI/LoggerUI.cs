@@ -10,7 +10,7 @@ public class LoggerUI : MonoBehaviour
         if (messageTmp == null)
             return;
 
-        messageTmp.text = message?.ToString() ?? string.Empty;
+        messageTmp.text = $"[{System.DateTime.Now:HH:mm:ss}] {message}";
         messageTmp.color = color;
     }
 }

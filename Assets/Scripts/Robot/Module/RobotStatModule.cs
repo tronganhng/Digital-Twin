@@ -67,8 +67,25 @@ public class RobotStatModule : RobotBaseModule
         await SimulationManager.Instance.WebSocket.SendMessageAsync(SocketMessageType.RobotState, _robotState);
     }
 
+    private static void LogStatusChange(string robotId, RobotStatus from, RobotStatus to)
+    {
+        // Idle/DoingTask follow task events, which TaskManager already logs.
+        if (from == to) return;
+        switch (to)
+        {
+            case RobotStatus.Charging: ExtraLog.LogWithColor($"{robotId} going to charge", Color.yellow); break;
+            case RobotStatus.Error: ExtraLog.LogWithColor($"{robotId} error", Color.red); break;
+            case RobotStatus.Offline: ExtraLog.LogWithColor($"{robotId} offline", Color.red); break;
+            default:
+                if (from is RobotStatus.Error or RobotStatus.Offline)
+                    ExtraLog.LogWithColor($"{robotId} back online", Color.green);
+                break;
+        }
+    }
+
     public void SetStatus(RobotStatus status)
     {
+        LogStatusChange(_robotState.RobotId, _robotState.Status, status);
         statusTmp.text = status.ToString();
         _robotState.Status = status;
 
@@ -104,6 +121,7 @@ public class RobotStatModule : RobotBaseModule
 
     public void SyncData(RobotStateDto newDto)
     {
+        if (_robotState != null) LogStatusChange(newDto.RobotId, _robotState.Status, newDto.Status);
         _robotState = newDto;
         idTmp.text = newDto.RobotId;
         statusTmp.text = newDto.Status.ToString();
