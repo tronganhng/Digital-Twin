@@ -26,6 +26,16 @@ public class RobotItemUI : MonoBehaviour
         idTmp.text = state.RobotId;
         statusTmp.text = state.Status.ToString();
         batteryTmp.text = $"{Math.Round(state.Battery, 0)}%";
+        // visual only: status / low-battery colors
+        statusTmp.color = state.Status switch
+        {
+            RobotStatus.Idle => new Color32(0x58, 0xA6, 0xFF, 0xFF),
+            RobotStatus.DoingTask => new Color32(0x3F, 0xB9, 0x50, 0xFF),
+            RobotStatus.Charging => new Color32(0xD2, 0x99, 0x22, 0xFF),
+            RobotStatus.Error => new Color32(0xF8, 0x51, 0x49, 0xFF),
+            _ => new Color32(0x8B, 0x94, 0x9E, 0xFF),
+        };
+        batteryTmp.color = state.Battery <= 20 ? new Color32(0xF8, 0x51, 0x49, 0xFF) : new Color32(0x3F, 0xB9, 0x50, 0xFF);
         goChargeBtn.gameObject.SetActive(state.Battery <= 0);
     }
 
