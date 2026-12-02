@@ -1146,7 +1146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fac97e691534e47418876b993e7dc056, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebSocketClient
-  serverIp: 192.168.1.19
+  serverIp: 127.0.0.1
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -7406,6 +7406,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 233051870}
     m_Modifications:
+    - target: {fileID: 1460270941471543309, guid: 195c71ff09bcd7d48be871081344bea5, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 105.1001
+      objectReference: {fileID: 0}
     - target: {fileID: 4555049979080666844, guid: 195c71ff09bcd7d48be871081344bea5, type: 3}
       propertyPath: m_Name
       value: Logger
@@ -7641,6 +7645,10 @@ PrefabInstance:
     - target: {fileID: 6844676479569688268, guid: d7bdcfa5c88ef98478f8bfb113842184, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6853367337603436955, guid: d7bdcfa5c88ef98478f8bfb113842184, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -57.33008
       objectReference: {fileID: 0}
     - target: {fileID: 8308382180510458292, guid: d7bdcfa5c88ef98478f8bfb113842184, type: 3}
       propertyPath: m_Name
